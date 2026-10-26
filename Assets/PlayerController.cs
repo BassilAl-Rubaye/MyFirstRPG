@@ -2,36 +2,48 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f;
 
+    private Rigidbody2D rb;
+    private Vector2 movement;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
     void Update()
     {
-        Vector2 input = Vector2.zero;
+        movement = Vector2.zero;
 
-        if (Keyboard.current != null)
-        {
-            if (Keyboard.current.wKey.isPressed ||
-                Keyboard.current.downArrowKey.isPressed)
-                input.y += 1;
+        if (Keyboard.current == null)
+            return;
 
-            if (Keyboard.current.sKey.isPressed ||
-                Keyboard.current.upArrowKey.isPressed)
-                input.y -= 1;
+        if (Keyboard.current.wKey.isPressed ||
+            Keyboard.current.upArrowKey.isPressed)
+            movement.y += 1;
 
-            if (Keyboard.current.dKey.isPressed ||
-                Keyboard.current.leftArrowKey.isPressed)
-                input.x += 1;
+        if (Keyboard.current.sKey.isPressed ||
+            Keyboard.current.downArrowKey.isPressed)
+            movement.y -= 1;
 
-            if (Keyboard.current.aKey.isPressed ||
-                Keyboard.current.rightArrowKey.isPressed)
-                input.x -= 1;
-        }
+        if (Keyboard.current.dKey.isPressed ||
+            Keyboard.current.rightArrowKey.isPressed)
+            movement.x += 1;
 
-        Vector3 movement = new Vector3(input.x, input.y, 0f).normalized;
+        if (Keyboard.current.aKey.isPressed ||
+            Keyboard.current.leftArrowKey.isPressed)
+            movement.x -= 1;
+        
+        movement = movement.normalized;   
+    }
 
-        transform.position += movement * moveSpeed * Time.deltaTime;
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = movement * moveSpeed;
     }
 }
 
