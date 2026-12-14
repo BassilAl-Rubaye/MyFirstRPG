@@ -23,3 +23,8 @@
 
 .DS_Store
 Thumbs.db
+
+# Unity Recovery files
+Assets/_Recovery/
+Assets/MetroidvaniaScene_Recovered.unity
+Assets/MetroidvaniaScene_Recovered.unity.meta
